@@ -215,6 +215,14 @@
     {
       "source": "/cs/protocol/",
       "destination": "/protocol.html"
+    },
+    {
+      "source": "/watch/next-step",
+      "destination": "/watch-next-step.html"
+    },
+    {
+      "source": "/watch/next-step/",
+      "destination": "/watch-next-step.html"
     }
   ],
   "redirects": [
