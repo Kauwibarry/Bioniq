@@ -376,6 +376,13 @@ window.doseIqLightEvent = function (name) {
   var parts = (location.pathname.replace(/\/+$/, "") || "/").split("/").filter(Boolean);
   var lang = (parts[0] || "").toLowerCase();
   var copy = LANGS[lang] || LANGS.en;
+  // Consent API only accepts known language codes. Pages without a
+  // language prefix (e.g. /guide.html) must not send the filename as lang.
+  var langCode = lang;
+  if (!LANGS[langCode]) {
+    langCode = (document.documentElement.getAttribute("lang") || "en").toLowerCase();
+    if (!LANGS[langCode]) langCode = "en";
+  }
 
   function qparam(name) {
     try {
@@ -389,7 +396,7 @@ window.doseIqLightEvent = function (name) {
     try {
       var payload = JSON.stringify({
         event: eventName,
-        lang: lang || "en",
+        lang: langCode,
         path: location.pathname || "/",
         utm_source: qparam("utm_source"),
         utm_content: qparam("utm_content"),
